@@ -1,0 +1,18 @@
+button {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+
+.headline-small {
+  font: var(--mat-sys-headline-small);
+}
+
+.headline-medium {
+  font: var(--mat-sys-headline-medium);
+}
+
+.headline-large {
+  font: var(--mat-sys-headline-large);
+}

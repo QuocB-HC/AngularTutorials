@@ -1,6 +1,8 @@
 # Angular Tutorial
 
-This project is simple tutorials to learn more about Angular.
+This project is simple tutorials to learn more about Angular. This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.3.
+
+---
 
 ## Features
 
@@ -76,11 +78,39 @@ This project is simple tutorials to learn more about Angular.
 - **`SlicePipe`** — extract a subset of a string or array using start and end index.
 - **`JsonPipe`** — display a JavaScript object or array as a formatted JSON string using `<pre>`.
 
+### 8. Angular Materials
+
+- **`MatButtonModule`** — display styled buttons with variants such as `mat-button`, `mat-raised-button`, `mat-icon-button`, and `mat-fab`.
+- **`MatInputModule`** — style form input fields with Material Design using `matInput` inside `mat-form-field`.
+- **`MatFormFieldModule`** — wrap input fields with floating labels, hints, and error messages.
+- **`MatTableModule`** — render data in a structured table with `mat-table` and `matColumnDef`.
+- **`MatPaginatorModule`** — add pagination controls to navigate through large data sets.
+- **`MatSortModule`** — enable column sorting on tables by clicking column headers.
+- **`MatDialogModule`** — open modal dialogs with `MatDialog.open()` and pass data between components.
+- **`MatSnackBarModule`** — display brief notification messages at the bottom of the screen.
+- **`MatSelectModule`** — render a dropdown select field with `mat-select` and `mat-option`.
+- **`MatCheckboxModule`** — display styled checkboxes with two-way binding support.
+- **`MatRadioModule`** — render radio button groups with `mat-radio-group` and `mat-radio-button`.
+- **`MatDatepickerModule`** — add a calendar popup for date selection with `matDatepicker`.
+- **`MatCardModule`** — display content in a structured card layout with header, content, and action sections.
+- **`MatToolbarModule`** — build a top navigation bar with `mat-toolbar`.
+- **`MatSidenavModule`** — create a side navigation drawer that can be toggled open and closed.
+- **`MatIconModule`** — render Material Design icons using the `mat-icon` component.
+- **`MatProgressSpinnerModule`** — show a loading spinner while data is being fetched.
+- **`MatTooltipModule`** — display a tooltip on hover using the `matTooltip` directive.
+- **`MatChipsModule`** — display tags or filters as interactive chip elements.
+- **`MatMenuModule`** — create a dropdown context menu triggered by a button click.
+- And more in https://material.angular.dev/
+
+---
+
 ## Tech Stacks
 
 - Node.js
 - Angular
 - Typescript
+
+---
 
 ## System Requirements
 
@@ -88,9 +118,13 @@ This project is simple tutorials to learn more about Angular.
 - Angular CLI 16+
 - Any Browser such as Chrome, Edge, or Firefox
 
+---
+
 ## Contributions
 
 If you would like to contribute, please create a pull request or open a new issue.
+
+---
 
 ## Installing and Running the Project
 
@@ -112,3 +146,68 @@ npm install
 ```sh
 ng serve
 ```
+
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+---
+
+## Code scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+
+```bash
+ng generate component component-name
+```
+
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+
+```bash
+ng generate --help
+```
+
+---
+
+## Building
+
+To build the project run:
+
+```bash
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+---
+
+## Running unit tests
+
+To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+
+```bash
+ng test
+```
+
+---
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+---
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+---
+
+## Contact
+
+- **Nguyen Vo Quoc Bao** - [nguyenvoquocbao292003@gmail.com](mailto:nguyenvoquocbao292003@gmail.com)
+- **Github** - [https://github.com/QuocB-HC](https://github.com/QuocB-HC)
