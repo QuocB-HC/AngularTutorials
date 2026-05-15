@@ -1,0 +1,88 @@
+<div class="container">
+  <header>Pipes</header>
+
+  <div class="box">
+    <h1 class="title">DatePipe</h1>
+
+    <div class="content">
+      <h3>Không dùng Pipe</h3>
+      <p>{{ today }}</p>
+
+      <h3>Dùng DatePipe</h3>
+      <p>Short Date: {{ today | date:'shortDate' }}</p>
+      <p>Medium Date: {{ today | date:'mediumDate' }}</p>
+      <p>Full Date: {{ today | date:'fullDate' }}</p>
+
+      <h3>Dùng định dạng tùy chỉnh</h3>
+      <p>Ngày: {{ today | date:'dd/MM/yyyy' }}</p>
+      <p>Thời gian: {{ today | date:'HH:mm:ss' }}</p>
+      <p>Ngày đầy đủ: {{ today | date:'EEEE, dd MMMM yyyy' }}</p>
+      <p>Có múi giờ: {{ today | date:'dd/MM/yyyy HH:mm:ss zzzz':'GMT+7' }}</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="title">UpperCasePipe, LowerCase và TitleCase</h2>
+
+    <div class="content">
+      <h3>Không dùng</h3>
+      <p>{{ 'hElLO WorLd' }}</p>
+
+      <h3>Dùng UpperCase</h3>
+      <p>{{ 'hello world' | uppercase }}</p>
+
+      <h3>Dùng LowerCase</h3>
+      <p>{{ 'hello world' | lowercase }}</p>
+
+      <h3>Dùng TitleCase</h3>
+      <p>{{ 'hello world' | titlecase }}</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="title">CurrencyPipe</h2>
+
+    <div class="content">
+      <h3>Mặc định</h3>
+      <p>{{ 5000 | currency }}</p>
+
+      <h3>Hiển thị mã thay vì ký hiệu</h3>
+      <p>{{ 5000 | currency: 'USD': 'code' }}</p>
+
+      <h3>Tùy chỉnh số thập phân</h3>
+      <p>{{ 5000 | currency: 'USD': 'symbol': '1.0-2' }}</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="title">PercentPipe</h2>
+
+    <div class="content">
+      <p>{{ 0.25 | percent }}</p> <!-- Hiển thị 25% -->
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="title">SlicePipe</h2>
+
+    <div class="content">
+      <h3>Cắt chuỗi</h3>
+      <p>{{ 'Hello Angular' | slice:0:5 }}</p> <!-- Kết quả: Hello -->
+
+      <h3>Cắt mảng</h3>
+      <p>{{ [1,2,3,4,5] | slice:1:4 }}</p> <!-- Kết quả: [2,3,4] -->
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="title">JsonPipe</h2>
+
+    <div class="content">
+      <h3>Hiển thị object</h3>
+      <pre>{{ myObject | json }}</pre>
+
+      <h3>Hiển thị array</h3>
+      <pre>{{ myArray | json }}</pre>
+    </div>
+  </div>
+</div>

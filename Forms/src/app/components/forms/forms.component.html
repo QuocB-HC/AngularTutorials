@@ -1,0 +1,69 @@
+<div>
+    <h3>Cơ bản</h3>
+
+    <p>User Name: {{ userName }}</p>
+    <p>Favorite Music: {{ favoriteMusic }}</p>
+
+    <label for="music">
+        <p>My Favorite Music: </p>
+    </label>
+    <input type="text" id="music" [(ngModel)]="favoriteMusic" placeholder="Your favorite music ?">
+    <!-- <button (click)="showForms()">Enter</button> -->
+</div>
+
+<div>
+    <h3>Có Validation</h3>
+
+    <div style="text-align: center;">
+        <h2>Đăng ký tài khoản</h2>
+
+        <form #f="ngForm" (ngSubmit)="submitForm()">
+            <label>Họ và tên:</label>
+            <input type="text" name="name" [(ngModel)]="user.name" required minlength="3" maxlength="8" #name="ngModel" />
+            <div *ngIf="name.invalid && name.touched" style="color: red;">
+                <p *ngIf="name.errors?.['required']">Tên không được để trống!</p>
+                <p *ngIf="name.errors?.['minlength']">Tên ít nhất 3 ký tự!</p>
+            </div>
+
+            <br />
+
+            <label>Email:</label>
+            <input type="email" name="email" [(ngModel)]="user.email" required email #email="ngModel" />
+            <div *ngIf="email.invalid && email.touched" style="color: red;">
+                <p *ngIf="email.errors?.['required']">Email không được để trống!</p>
+                <p *ngIf="email.errors?.['email']">Email không hợp lệ!</p>
+            </div>
+
+            <br />
+
+            <label>Age:</label>
+            <input type="number" name="age" [(ngModel)]="user.age" required pattern="^[0-9]+$" #age="ngModel" />
+            <div *ngIf="age.invalid && age.touched" style="color: red;">
+                <p *ngIf="age.errors?.['required']">Age không được để trống!</p>
+                <p *ngIf="age.errors?.['pattern']">Age phải là số nguyên dương!</p>
+            </div>
+
+            <br />
+
+            <label>Even Number:</label>
+            <input type="number" name="even" [(ngModel)]="user.even" appEvenNumber  #even="ngModel" />
+            <div *ngIf="even.invalid && even.touched" style="color: red;">
+                <p *ngIf="even.errors?.['notEven']">Số nhập vào phải là số chẵn!</p>
+            </div>
+
+            <br />
+
+            <!-- Nút Submit -->
+            <button type="submit" [disabled]="f.invalid">Gửi</button>
+        </form>
+
+        <div>
+            <p>Name: {{ user.name }}</p>
+            <p>Email: {{ user.email }}</p>
+        </div>
+    </div>
+</div>
+
+<div>
+    
+</div>

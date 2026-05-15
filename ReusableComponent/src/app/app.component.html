@@ -1,0 +1,31 @@
+<h1>Reusable Component</h1>
+
+<div class="small-container">
+    <app-button label="Submit" color="primary" (clicked)="onButtonClick()" />
+    <app-button label="Delete" color="danger" (clicked)="onButtonClick()" />
+    <app-button label="Save" color="success" (clicked)="onButtonClick()" />
+</div>
+
+<div class="small-container">
+    <!-- modal sử dụng ng-container và ng-template -->
+    <app-modal [title]="'Dynamic Content Modal'" [show]="isModalOpen" (close)="isModalOpen = false" [content]="modalContent">
+        <ng-template #modalContent>
+            <p>This is dynamic content using ng-template!</p>
+        </ng-template>
+    </app-modal>
+
+    <!-- modal sử dụng ng-content -->
+    <!-- <app-modal [show]="isModalOpen" (close)="isModalOpen = false">
+        <div modal-header>
+            <h2>My Custom Header</h2>
+        </div>
+        <div modal-body>
+            <p>This is the body content!</p>
+        </div>
+        <div modal-footer>
+            <app-button label="Close" color="danger" (clicked)="isModalOpen = false" />
+        </div>
+    </app-modal> -->
+
+    <app-button label="Open Modal" color="primary" (clicked)="isModalOpen = true" />
+</div>

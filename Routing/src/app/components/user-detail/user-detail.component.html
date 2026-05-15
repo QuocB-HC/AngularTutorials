@@ -1,0 +1,7 @@
+<h2>Chi tiết User</h2>
+<p *ngIf="user">
+  <strong>Tên:</strong> {{ user.name }} <br>
+  <strong>Email:</strong> {{ user.email }}
+</p>
+<p *ngIf="!user">User không tồn tại!</p>
+<button (click)="goBack()">Quay lại danh sách User</button>

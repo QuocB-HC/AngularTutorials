@@ -1,0 +1,154 @@
+<div class="container">
+  <header>
+    <h1 class="title">Demo Angular Ng</h1>
+  </header>
+
+  <div class="box">
+    <h2>*ngIf</h2>
+
+    <ng-container *ngIf="isVisible">Nội dung này chỉ hiển thị khi isVisible là true.</ng-container>
+    <button (click)="isVisible = !isVisible">Toggle Visibility</button>
+
+  </div>
+
+  <div class="box">
+    <h2>*ngFor</h2>
+
+    <ul>
+      <li *ngFor="let student of students">
+        <ng-container *ngIf="student.name != 'Ảo'">
+          Đây là {{ student.name }} hiện nay đang {{ student.age }} tuổi
+        </ng-container>
+      </li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>*ngSwitch</h2>
+
+    <ng-container [ngSwitch]="color">
+      <div *ngSwitchCase="'red'" style="color: red;">Màu đỏ</div>
+      <div *ngSwitchCase="'green'" style="color: blue;">Màu xanh lá</div>
+      <div *ngSwitchCase="'blue'" style="color: green;">Màu xanh dương</div>
+      <div *ngSwitchCase="'yellow'" style="color: rgb(181, 181, 11);">Màu vàng</div>
+      <div *ngSwitchDefault>Màu khác</div>
+    </ng-container>
+
+    <button (click)="color = 'red'">Red</button>
+    <button (click)="color = 'green'">Green</button>
+    <button (click)="color = 'blue'">Blue</button>
+    <button (click)="color = 'yellow'">Yellow</button>
+    <button (click)="color = ''">Màu khác</button>
+  </div>
+
+  <div class="box">
+    <h2>*ngTemplate và *ngTemplateOutlet</h2>
+
+    <div>
+      <h3>Ví dụ 1</h3>
+      <app-ng-template-example *ngIf="showTemplate" [template]="myTemplate">
+        <ng-template #myTemplate>
+          <div class="content">
+            <p>Đây là nội dung từ template!</p>
+          </div>
+        </ng-template>
+      </app-ng-template-example>
+      <button (click)="showTemplate = !showTemplate">Toggle Template</button>
+    </div>
+
+    <div>
+      <h3>Ví dụ 2</h3>
+      <ng-template #loading>
+        <div class="content">
+          <p>Và đây là content 2</p>
+          <button (click)="isLoading = !isLoading">Nhấn để trở lại content 1</button>
+        </div>
+      </ng-template>
+
+      <ng-container *ngIf="isLoading; else content">
+        <ng-container *ngTemplateOutlet="loading"></ng-container>
+      </ng-container>
+
+
+      <ng-template #content>
+        <div class="content">
+          <p>Đây là content 1</p>
+          <button (click)="isLoading = !isLoading">Nhấn để hiển thị content 2</button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>*ngContent</h2>
+
+    <div class="box-content">
+      <h3>Từ componet cha</h3>
+      <app-parent></app-parent>
+    </div>
+
+    <div class="box-content">
+      <h3>Trực tiếp từ app.component</h3>
+      <app-child>
+        <div header>
+          <h3>Testing</h3>
+        </div>
+        <div body>
+          <p>Testing ngContent</p>
+        </div>
+        <div footer>
+          <small>Testing testing</small>
+        </div>
+      </app-child>
+    </div>
+  </div>
+
+  <div>
+    <h2>*ngClass</h2>
+
+    <button (click)="isActive = !isActive">Bật/Tắt trạng thái</button>
+    <p [ngClass]="{'text-success': isActive, 'text-danger': !isActive}">
+      Trạng thái: {{ isActive ? 'Hoạt động' : 'Không hoạt động' }}
+    </p>
+
+    <ul>
+      <li *ngFor="let status of statuses" [ngClass]="getClass(status)">
+        {{ status }}
+      </li>
+    </ul>
+
+    <ul>
+      <li *ngFor="let phone of phones" [ngClass]="{'text-success': phone.category === 'iphone', 'text-danger': phone.category === 'samsung'}">
+        {{ phone.name }}
+      </li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>*ngStyle</h2>
+
+    <p [ngStyle]="{'color': isActive ? 'green' : 'red', 'font-size.px': 20}">
+      Đoạn văn có màu động
+    </p>
+  </div>
+
+  <div>
+    <h2>*ngModel</h2>
+
+    <p *ngIf="username.length < 3 && username.length > 0" style="color: red;">
+      Tên phải có ít nhất 3 ký tự!
+    </p>
+    
+    <p *ngIf="username.length >= 3">
+      Username: {{ username }}
+    </p>
+
+    <input type="text" [(ngModel)]="username" placeholder="Enter your username">
+  </div>
+
+  <div>
+    <h2>Custom Attribute Directive</h2>
+
+    <p appHighlight highlightColor="lightblue">Di chuột vào đây để thấy hiệu ứng</p>
+  </div>
+</div>

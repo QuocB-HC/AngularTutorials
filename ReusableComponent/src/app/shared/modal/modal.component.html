@@ -1,0 +1,16 @@
+<div class="modal-backdrop" *ngIf="show">
+    <div class="modal">
+        <!-- <div class="modal-header">
+            <ng-content select="[modal-header]" ></ng-content>
+        </div>
+        <div class="modale-body">
+            <ng-content select="[modal-body]" ></ng-content>
+        </div>
+        <div class="modal-footer">
+            <ng-content select="[modal-footer]" ></ng-content>
+        </div> -->
+        <h2>{{ title }}</h2>
+        <ng-container *ngTemplateOutlet="content"></ng-container>
+        <app-button label="Close" color="danger" (clicked)="handleClose()" />
+    </div>
+</div>
